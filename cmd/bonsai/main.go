@@ -12,6 +12,13 @@ import (
 	"github.com/tazzledazzle/bazel-bonsai/pkg/reporter"
 )
 
+// Populated by goreleaser via -ldflags "-X main.version=..."
+var (
+	version = "dev"
+	commit  = "none"
+	date    = "unknown"
+)
+
 func main() {
 	if err := rootCmd().Execute(); err != nil {
 		os.Exit(1)
@@ -20,8 +27,9 @@ func main() {
 
 func rootCmd() *cobra.Command {
 	root := &cobra.Command{
-		Use:   "bonsai",
-		Short: "Detect and remove unused Bazel targets",
+		Use:     "bonsai",
+		Short:   "Detect and remove unused Bazel targets",
+		Version: fmt.Sprintf("%s (commit %s, built %s)", version, commit, date),
 	}
 	root.AddCommand(detectCmd(), removeCmd())
 	return root

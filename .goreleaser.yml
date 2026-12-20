@@ -1,0 +1,112 @@
+version: 2
+
+project_name: bonsai
+
+before:
+  hooks:
+    - go mod tidy
+    - go test ./...
+
+builds:
+  - id: bonsai
+    main: ./cmd/bonsai
+    binary: bonsai
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    # windows/arm64 support is experimental; skip for now.
+    ignore:
+      - goos: windows
+        goarch: arm64
+    ldflags:
+      - -s -w
+      - -X main.version={{.Version}}
+      - -X main.commit={{.Commit}}
+      - -X main.date={{.Date}}
+
+archives:
+  - id: bonsai
+    builds: [bonsai]
+    name_template: >-
+      {{ .ProjectName }}_
+      {{- .Os }}_
+      {{- if eq .Arch "amd64" }}x86_64
+      {{- else }}{{ .Arch }}{{ end }}
+    format_overrides:
+      - goos: windows
+        format: zip
+    files:
+      - README.md
+      - LICENSE
+
+checksum:
+  name_template: "checksums.txt"
+  algorithm: sha256
+
+# Publish a Homebrew formula to a tap repository.
+# Requires HOMEBREW_TAP_TOKEN secret and a tazzledazzle/homebrew-tap repo.
+brews:
+  - name: bazel-bonsai
+    repository:
+      owner: tazzledazzle
+      name: homebrew-tap
+      token: "{{ .Env.HOMEBREW_TAP_TOKEN }}"
+    commit_author:
+      name: goreleaserbot
+      email: bot@goreleaser.com
+    homepage: "https://github.com/tazzledazzle/bazel-bonsai"
+    description: "Detect and remove unused Bazel targets"
+    license: "Apache-2.0"
+    test: |
+      system "#{bin}/bonsai", "--version"
+    install: |
+      bin.install "bonsai"
+
+changelog:
+  sort: asc
+  use: github
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^chore:"
+      - "Merge pull request"
+      - "Merge branch"
+  groups:
+    - title: "New Features"
+      regexp: "^feat"
+      order: 0
+    - title: "Bug Fixes"
+      regexp: "^fix"
+      order: 1
+    - title: "Other"
+      order: 999
+
+release:
+  github:
+    owner: tazzledazzle
+    name: bazel-bonsai
+  name_template: "v{{.Version}}"
+  draft: false
+  prerelease: auto
+  footer: |
+    ## Install
+
+    ```bash
+    # Homebrew
+    brew install tazzledazzle/tap/bazel-bonsai
+
+    # go install
+    go install github.com/tazzledazzle/bazel-bonsai/cmd/bonsai@v{{ .Version }}
+
+    # Bazel (MODULE.bazel)
+    bazel_dep(name = "bazel_bonsai", version = "{{ .Version }}")
+    ```
+
+    **Full Changelog**: https://github.com/tazzledazzle/bazel-bonsai/compare/{{ .PreviousTag }}...{{ .Tag }}

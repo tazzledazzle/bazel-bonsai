@@ -1,0 +1,16 @@
+{
+  "homepage": "https://github.com/tazzledazzle/bazel-bonsai",
+  "maintainers": [
+    {
+      "name": "Terence Schumacher",
+      "github": "tazzledazzle"
+    }
+  ],
+  "repository": [
+    "github:tazzledazzle/bazel-bonsai"
+  ],
+  "versions": [
+    "0.1.0"
+  ],
+  "yanked_versions": {}
+}
