@@ -1,0 +1,20 @@
+# Bazel symlinks created in the workspace root after any build/test run
+bazel-*
+
+# Go build output
+bonsai
+*.exe
+
+# Go test cache (local only, CI uses --count=1)
+*.test
+
+# goreleaser local dist output
+dist/
+
+# Editor and OS artifacts
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
