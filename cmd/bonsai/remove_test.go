@@ -28,8 +28,8 @@ go_library(
 `
 
 func TestRunRemove_DryRun_NoFilesChanged(t *testing.T) {
-	ws := writeTempWorkspace(t, sampleBUILD)
-	result := resultWithOrphan(ws)
+	ws := writeTempWorkspace(t)
+	result := resultWithOrphan()
 
 	opts := removeOpts{
 		workspace: ws,
@@ -44,8 +44,8 @@ func TestRunRemove_DryRun_NoFilesChanged(t *testing.T) {
 }
 
 func TestRunRemove_Force_RemovesTarget(t *testing.T) {
-	ws := writeTempWorkspace(t, sampleBUILD)
-	result := resultWithOrphan(ws)
+	ws := writeTempWorkspace(t)
+	result := resultWithOrphan()
 
 	opts := removeOpts{
 		workspace: ws,
@@ -62,7 +62,7 @@ func TestRunRemove_Force_RemovesTarget(t *testing.T) {
 }
 
 func TestRunRemove_MaxRemoveGuard(t *testing.T) {
-	ws := writeTempWorkspace(t, sampleBUILD)
+	ws := writeTempWorkspace(t)
 
 	// Two unused targets, but maxRemove=1 → should abort.
 	result := &analysis.Result{
@@ -86,8 +86,8 @@ func TestRunRemove_MaxRemoveGuard(t *testing.T) {
 }
 
 func TestRunRemove_MaxRemoveZeroMeansUnlimited(t *testing.T) {
-	ws := writeTempWorkspace(t, sampleBUILD)
-	result := resultWithOrphan(ws)
+	ws := writeTempWorkspace(t)
+	result := resultWithOrphan()
 
 	opts := removeOpts{
 		workspace: ws,
@@ -122,12 +122,12 @@ func TestRunRemove_DryRunPrintsLabels(t *testing.T) {
 	r, w, _ := os.Pipe()
 	os.Stdout = w
 
-	ws := writeTempWorkspace(t, sampleBUILD)
-	result := resultWithOrphan(ws)
+	ws := writeTempWorkspace(t)
+	result := resultWithOrphan()
 	opts := removeOpts{workspace: ws, dryRun: true}
 	_ = runRemove(opts, result)
 
-	w.Close()
+	_ = w.Close()
 	os.Stdout = old
 	var sb strings.Builder
 	buf := make([]byte, 4096)
@@ -146,16 +146,16 @@ func TestRunRemove_DryRunPrintsLabels(t *testing.T) {
 
 // helpers
 
-func writeTempWorkspace(t *testing.T, buildContent string) string {
+func writeTempWorkspace(t *testing.T) string {
 	t.Helper()
 	ws := t.TempDir()
 	pkgDir := filepath.Join(ws, "pkg")
 	require.NoError(t, os.MkdirAll(pkgDir, 0755))
-	require.NoError(t, os.WriteFile(filepath.Join(pkgDir, "BUILD.bazel"), []byte(buildContent), 0644))
+	require.NoError(t, os.WriteFile(filepath.Join(pkgDir, "BUILD.bazel"), []byte(sampleBUILD), 0644))
 	return ws
 }
 
-func resultWithOrphan(_ string) *analysis.Result {
+func resultWithOrphan() *analysis.Result {
 	return &analysis.Result{
 		Unused: []*graph.Target{
 			{Label: "//pkg:orphan", Kind: "go_library"},

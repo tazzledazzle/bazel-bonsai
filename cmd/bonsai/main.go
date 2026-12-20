@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bufio"
 	"fmt"
 	"os"
 	"strings"
@@ -189,8 +190,10 @@ func runRemove(opts removeOpts, result *analysis.Result) error {
 			fmt.Printf("  - %s  (%s)\n", t.Label, t.Kind)
 		}
 		fmt.Print("\nproceed? [y/N] ")
-		var answer string
-		fmt.Fscan(os.Stdin, &answer)
+		answer, err := bufio.NewReader(os.Stdin).ReadString('\n')
+		if err != nil {
+			return fmt.Errorf("read confirmation: %w", err)
+		}
 		if strings.ToLower(strings.TrimSpace(answer)) != "y" {
 			fmt.Println("aborted — no files changed")
 			return nil

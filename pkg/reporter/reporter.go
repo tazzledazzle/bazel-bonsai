@@ -67,14 +67,18 @@ func (r *TerminalReporter) Write(result *analysis.Result) error {
 	})
 
 	if len(unused) == 0 {
-		fmt.Fprintf(r.w, "✓ 0 unused targets (total: %d)\n", sum.TotalCount)
-		return nil
+		_, err := fmt.Fprintf(r.w, "✓ 0 unused targets (total: %d)\n", sum.TotalCount)
+		return err
 	}
 
-	fmt.Fprintf(r.w, "✗ %d unused targets (total: %d, reachable: %d)\n\n",
-		sum.UnusedCount, sum.TotalCount, sum.ReachableCount)
+	if _, err := fmt.Fprintf(r.w, "✗ %d unused targets (total: %d, reachable: %d)\n\n",
+		sum.UnusedCount, sum.TotalCount, sum.ReachableCount); err != nil {
+		return err
+	}
 	for _, t := range unused {
-		fmt.Fprintf(r.w, "  %s  (%s)\n", t.Label, t.Kind)
+		if _, err := fmt.Fprintf(r.w, "  %s  (%s)\n", t.Label, t.Kind); err != nil {
+			return err
+		}
 	}
 	return nil
 }

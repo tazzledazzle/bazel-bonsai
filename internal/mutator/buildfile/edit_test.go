@@ -32,7 +32,7 @@ go_binary(
 `
 
 func TestRemoveTarget_RemovesNamedRule(t *testing.T) {
-	path := writeTempBUILD(t, sampleBUILD)
+	path := writeTempBUILD(t)
 
 	err := buildfile.RemoveTarget(path, "orphan")
 
@@ -44,7 +44,7 @@ func TestRemoveTarget_RemovesNamedRule(t *testing.T) {
 }
 
 func TestRemoveTarget_PreservesFormatting(t *testing.T) {
-	path := writeTempBUILD(t, sampleBUILD)
+	path := writeTempBUILD(t)
 
 	err := buildfile.RemoveTarget(path, "orphan")
 
@@ -55,7 +55,7 @@ func TestRemoveTarget_PreservesFormatting(t *testing.T) {
 }
 
 func TestRemoveTarget_TargetNotFound(t *testing.T) {
-	path := writeTempBUILD(t, sampleBUILD)
+	path := writeTempBUILD(t)
 
 	err := buildfile.RemoveTarget(path, "does_not_exist")
 
@@ -69,7 +69,7 @@ func TestRemoveTarget_FileNotFound(t *testing.T) {
 }
 
 func TestRemoveTargets_RemovesMultiple(t *testing.T) {
-	path := writeTempBUILD(t, sampleBUILD)
+	path := writeTempBUILD(t)
 
 	err := buildfile.RemoveTargets(path, []string{"orphan", "util"})
 
@@ -81,7 +81,7 @@ func TestRemoveTargets_RemovesMultiple(t *testing.T) {
 }
 
 func TestRemoveTargets_PartialFailure(t *testing.T) {
-	path := writeTempBUILD(t, sampleBUILD)
+	path := writeTempBUILD(t)
 
 	// "orphan" exists, "ghost" does not
 	err := buildfile.RemoveTargets(path, []string{"orphan", "ghost"})
@@ -119,11 +119,11 @@ func TestBuildFilePathForLabel_InvalidLabel(t *testing.T) {
 
 // helpers
 
-func writeTempBUILD(t *testing.T, content string) string {
+func writeTempBUILD(t *testing.T) string {
 	t.Helper()
 	dir := t.TempDir()
 	path := filepath.Join(dir, "BUILD.bazel")
-	require.NoError(t, os.WriteFile(path, []byte(content), 0644))
+	require.NoError(t, os.WriteFile(path, []byte(sampleBUILD), 0644))
 	return path
 }
 
