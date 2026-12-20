@@ -1,29 +1,28 @@
-"""Unit tests for the reachability aspect using Starlark unittest framework."""
+"""Unit tests for the reachability aspect and defs.bzl helpers."""
 
 load("@bazel_skylib//lib:unittest.bzl", "asserts", "unittest")
 load("//starlark:aspect.bzl", "ReachabilityInfo")
+load("//starlark:defs.bzl", "label_to_rlocation")
 
 # ---------------------------------------------------------------------------
-# Test: _label_to_rlocation helper in defs.bzl
+# Test: label_to_rlocation helper in defs.bzl
 # ---------------------------------------------------------------------------
-# We test the pure Starlark helper by loading it and calling it directly.
-load("//starlark:defs.bzl", _label_to_rlocation = "_label_to_rlocation")
 
 def _test_label_to_rlocation_simple(ctx):
     env = unittest.begin(ctx)
-    result = _label_to_rlocation("//cmd/bonsai:bonsai")
+    result = label_to_rlocation("//cmd/bonsai:bonsai")
     asserts.equals(env, "cmd/bonsai/bonsai", result)
     return unittest.end(env)
 
 def _test_label_to_rlocation_nested(ctx):
     env = unittest.begin(ctx)
-    result = _label_to_rlocation("//tools/cmd/bonsai:bonsai")
+    result = label_to_rlocation("//tools/cmd/bonsai:bonsai")
     asserts.equals(env, "tools/cmd/bonsai/bonsai", result)
     return unittest.end(env)
 
 def _test_label_to_rlocation_root(ctx):
     env = unittest.begin(ctx)
-    result = _label_to_rlocation("//:bonsai")
+    result = label_to_rlocation("//:bonsai")
     asserts.equals(env, ":bonsai", result)
     return unittest.end(env)
 

@@ -67,7 +67,7 @@ exec "$(rlocation {bin})" detect \\
   {exclude}
 SCRIPT
 chmod +x $@""".format(
-            bin = _label_to_rlocation(bonsai_bin),
+            bin = label_to_rlocation(bonsai_bin),
             roots = roots_flags,
             exclude = exclude_flags,
         ),
@@ -84,8 +84,13 @@ chmod +x $@""".format(
         **kwargs
     )
 
-def _label_to_rlocation(label):
-    """Converts a Bazel label to a runfiles path suitable for rlocation()."""
-    # Strip leading // and replace : with /
+def label_to_rlocation(label):
+    """Converts a Bazel label to a runfiles path suitable for rlocation().
+
+    Examples:
+        //cmd/bonsai:bonsai  →  cmd/bonsai/bonsai
+        //app:server         →  app/server
+        //:root              →  :root
+    """
     path = label.lstrip("/").replace(":", "/")
     return path
