@@ -93,19 +93,19 @@ func TestRemoveTargets_PartialFailure(t *testing.T) {
 }
 
 func TestBuildFilePathForLabel(t *testing.T) {
+	ws := t.TempDir()
 	cases := []struct {
-		label     string
-		workspace string
-		want      string
+		label string
+		want  string
 	}{
-		{"//lib/util:util", "/ws", "/ws/lib/util/BUILD.bazel"},
-		{"//app:server", "/ws", "/ws/app/BUILD.bazel"},
-		{"//:root", "/ws", "/ws/BUILD.bazel"},
+		{"//lib/util:util", filepath.Join(ws, "lib", "util", "BUILD.bazel")},
+		{"//app:server", filepath.Join(ws, "app", "BUILD.bazel")},
+		{"//:root", filepath.Join(ws, "BUILD.bazel")},
 	}
 
 	for _, tc := range cases {
 		t.Run(tc.label, func(t *testing.T) {
-			got, err := buildfile.PathForLabel(tc.label, tc.workspace)
+			got, err := buildfile.PathForLabel(tc.label, ws)
 			require.NoError(t, err)
 			assert.Equal(t, tc.want, got)
 		})
