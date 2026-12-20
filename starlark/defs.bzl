@@ -90,7 +90,14 @@ def label_to_rlocation(label):
     Examples:
         //cmd/bonsai:bonsai  →  cmd/bonsai/bonsai
         //app:server         →  app/server
-        //:root              →  :root
+        //:root              →  root
     """
-    path = label.lstrip("/").replace(":", "/")
-    return path
+    # Strip the leading // exactly, split on the : package/target separator,
+    # then join with / — handles the root-package case (//:foo → foo).
+    if label.startswith("//"):
+        label = label[2:]
+    parts = label.split(":", 1)
+    if len(parts) == 2 and parts[0] == "":
+        # Root package: //:target → target
+        return parts[1]
+    return "/".join(parts)

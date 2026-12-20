@@ -23,7 +23,7 @@ def _test_label_to_rlocation_nested(ctx):
 def _test_label_to_rlocation_root(ctx):
     env = unittest.begin(ctx)
     result = label_to_rlocation("//:bonsai")
-    asserts.equals(env, ":bonsai", result)
+    asserts.equals(env, "bonsai", result)
     return unittest.end(env)
 
 label_to_rlocation_simple_test = unittest.make(_test_label_to_rlocation_simple)

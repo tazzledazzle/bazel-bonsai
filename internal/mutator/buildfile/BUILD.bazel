@@ -5,7 +5,7 @@ go_library(
     srcs = ["edit.go"],
     importpath = "github.com/tazzledazzle/bazel-bonsai/internal/mutator/buildfile",
     visibility = ["//visibility:public"],
-    deps = ["@com_github_bazel_contrib_buildtools_v10//build"],
+    deps = ["@com_github_bazel_contrib_buildtools_v10//build:go_default_library"],
 )
 
 go_test(

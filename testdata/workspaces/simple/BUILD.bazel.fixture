@@ -12,7 +12,7 @@ go_library(
     importpath = "example.com/simple/util",
 )
 
-# This target is intentionally unreferenced — used in tests to verify detection.
+# Intentionally unreferenced — used in tests to verify detection.
 go_library(
     name = "orphan",
     srcs = ["orphan.go"],

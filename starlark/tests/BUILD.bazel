@@ -1,3 +1,14 @@
+load("@bazel_skylib//:bzl_library.bzl", "bzl_library")
 load("//starlark/tests:aspect_test.bzl", "aspect_test_suite")
+
+bzl_library(
+    name = "aspect_test_bzl",
+    srcs = ["aspect_test.bzl"],
+    deps = [
+        "//starlark:aspect",
+        "//starlark:defs",
+        "@bazel_skylib//lib:unittest",
+    ],
+)
 
 aspect_test_suite(name = "aspect_tests")
