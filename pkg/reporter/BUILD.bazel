@@ -1,0 +1,24 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "reporter",
+    srcs = ["reporter.go"],
+    importpath = "github.com/tazzledazzle/bazel-bonsai/pkg/reporter",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//internal/analysis",
+        "//internal/graph",
+    ],
+)
+
+go_test(
+    name = "reporter_test",
+    srcs = ["reporter_test.go"],
+    embed = [":reporter"],
+    deps = [
+        "//internal/analysis",
+        "//internal/graph",
+        "@com_github_stretchr_testify//assert",
+        "@com_github_stretchr_testify//require",
+    ],
+)

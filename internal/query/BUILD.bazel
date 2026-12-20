@@ -1,0 +1,20 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "query",
+    srcs = ["bazel.go"],
+    importpath = "github.com/tazzledazzle/bazel-bonsai/internal/query",
+    visibility = ["//visibility:public"],
+    deps = ["//internal/graph"],
+)
+
+go_test(
+    name = "query_test",
+    srcs = ["bazel_test.go"],
+    embed = [":query"],
+    deps = [
+        "//internal/graph",
+        "@com_github_stretchr_testify//assert",
+        "@com_github_stretchr_testify//require",
+    ],
+)

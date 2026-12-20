@@ -1,0 +1,19 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "buildfile",
+    srcs = ["edit.go"],
+    importpath = "github.com/tazzledazzle/bazel-bonsai/internal/mutator/buildfile",
+    visibility = ["//visibility:public"],
+    deps = ["@com_github_bazel_contrib_buildtools_v10//build"],
+)
+
+go_test(
+    name = "buildfile_test",
+    srcs = ["edit_test.go"],
+    embed = [":buildfile"],
+    deps = [
+        "@com_github_stretchr_testify//assert",
+        "@com_github_stretchr_testify//require",
+    ],
+)

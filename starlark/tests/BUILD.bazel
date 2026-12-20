@@ -1,0 +1,3 @@
+load("//starlark/tests:aspect_test.bzl", "aspect_test_suite")
+
+aspect_test_suite(name = "aspect_tests")

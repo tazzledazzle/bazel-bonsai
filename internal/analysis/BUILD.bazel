@@ -1,0 +1,19 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "analysis",
+    srcs = ["unused.go"],
+    importpath = "github.com/tazzledazzle/bazel-bonsai/internal/analysis",
+    visibility = ["//visibility:public"],
+    deps = ["//internal/graph"],
+)
+
+go_test(
+    name = "analysis_test",
+    srcs = ["unused_test.go"],
+    embed = [":analysis"],
+    deps = [
+        "//internal/graph",
+        "@com_github_stretchr_testify//assert",
+    ],
+)

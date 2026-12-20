@@ -1,0 +1,21 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "graph",
+    srcs = [
+        "dag.go",
+        "roots.go",
+    ],
+    importpath = "github.com/tazzledazzle/bazel-bonsai/internal/graph",
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "graph_test",
+    srcs = [
+        "dag_test.go",
+        "roots_test.go",
+    ],
+    embed = [":graph"],
+    deps = ["@com_github_stretchr_testify//assert", "@com_github_stretchr_testify//require"],
+)

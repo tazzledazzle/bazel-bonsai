@@ -1,0 +1,15 @@
+load("@rules_go//go:def.bzl", "go_binary")
+
+go_binary(
+    name = "bonsai",
+    srcs = ["main.go"],
+    importpath = "github.com/tazzledazzle/bazel-bonsai/cmd/bonsai",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//internal/analysis",
+        "//internal/mutator/buildfile",
+        "//internal/query",
+        "//pkg/reporter",
+        "@com_github_spf13_cobra//:cobra",
+    ],
+)
