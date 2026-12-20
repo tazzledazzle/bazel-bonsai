@@ -10,10 +10,6 @@ linters:
     - misspell
     - unconvert
     - unparam
-  formatters:
-    enable:
-      - gofmt
-      - goimports
 
 formatters:
   settings:
@@ -21,7 +17,3 @@ formatters:
       local-prefixes:
         - github.com/tazzledazzle/bazel-bonsai
 
-issues:
-  exclude-rules:
-    - path: _test\.go
-      linters: [errcheck]
